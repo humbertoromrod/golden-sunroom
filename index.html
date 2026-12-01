@@ -55,8 +55,10 @@ nav .bag{font-size:11px;letter-spacing:.28em;text-transform:uppercase;border:1px
 
 /* candle stage center */
 #candle-zone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3}
-#candle-svg{width:min(62vw,340px);height:auto;overflow:visible}
-@media(min-width:900px){#candle-svg{width:380px}}
+#photo-stack{position:relative;width:min(78vw,360px);aspect-ratio:2/3;border-radius:14px;overflow:hidden;box-shadow:0 44px 90px rgba(24,4,6,.38);border:1px solid rgba(255,255,255,.28);background:#EFE6D6}
+@media(min-width:900px){#photo-stack{width:400px}}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#ph-1{opacity:1}
 #glow{position:absolute;width:78vmin;height:78vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,166,66,.34) 0%,rgba(200,16,46,.14) 42%,transparent 68%);opacity:0;z-index:2;filter:blur(6px)}
 
 /* floating scent elements */
@@ -94,7 +96,7 @@ nav .bag{font-size:11px;letter-spacing:.28em;text-transform:uppercase;border:1px
 #rail::-webkit-scrollbar{display:none}
 .card{scroll-snap-align:start;flex:0 0 min(74vw,300px);background:var(--cream2);border:1px solid rgba(20,18,16,.1);padding:26px 22px 24px;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .card:hover{transform:translateY(-6px)}
-.card .swatch{height:170px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.card .swatch{height:200px;margin-bottom:20px;border-radius:8px;overflow:hidden}
 .card .swatch svg{width:110px}
 .card h4{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:4px}
 .card .notes{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
@@ -126,7 +128,7 @@ footer p{font-size:11px;letter-spacing:.26em;text-transform:uppercase;opacity:.5
 body.sheet-open #sheet{transform:translateX(0)}
 body.sheet-open #sheet-veil{opacity:1;pointer-events:auto}
 #sheet .close{position:absolute;top:18px;right:20px;background:none;border:none;font-size:26px;cursor:pointer;line-height:1}
-#sheet .swatch{height:220px;display:flex;align-items:center;justify-content:center;background:var(--cream2);margin-bottom:24px}
+#sheet .swatch{height:250px;background:var(--cream2);margin-bottom:24px;border-radius:8px;overflow:hidden}
 #sheet .swatch svg{width:140px}
 #sheet h4{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;margin-bottom:6px}
 #sheet .notes{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-bottom:16px}
@@ -199,52 +201,15 @@ body.sheet-open #sheet-veil{opacity:1;pointer-events:auto}
     </div>
 
     <div id="candle-zone">
-      <svg id="candle-svg" viewBox="0 0 300 400" fill="none" aria-label="A Golden Sunroom candle being made">
-        <defs>
-          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
-            <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".12"/>
-            <stop offset="1" stop-color="#FFFFFF" stop-opacity=".4"/>
-          </linearGradient>
-          <linearGradient id="waxg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FBF6EA"/>
-            <stop offset="1" stop-color="#EFE3CB"/>
-          </linearGradient>
-          <clipPath id="vessel-clip"><rect x="78" y="118" width="144" height="212" rx="14"/></clipPath>
-        </defs>
-        <!-- table shadow -->
-        <ellipse cx="150" cy="342" rx="98" ry="12" fill="#000" opacity=".16"/>
-        <!-- wax (clipped to vessel, height driven by scroll) -->
-        <g clip-path="url(#vessel-clip)">
-          <rect id="wax" x="78" y="330" width="144" height="0" fill="url(#waxg)"/>
-          <ellipse id="wax-top" cx="150" cy="330" rx="72" ry="9" fill="#FFFDF6"/>
-        </g>
-        <!-- wooden wick -->
-        <rect id="wick" x="144" y="96" width="12" height="52" rx="5" fill="#8A5A33"/>
-        <!-- flame -->
-        <g id="flame" opacity="0">
-          <ellipse cx="150" cy="72" rx="17" ry="30" fill="#FF9E3D" opacity=".45"/>
-          <ellipse id="flame-core" cx="150" cy="78" rx="9" ry="19" fill="#FFC46B"/>
-          <ellipse cx="150" cy="86" rx="4" ry="9" fill="#FFF3D6"/>
-        </g>
-        <!-- vessel -->
-        <rect x="74" y="112" width="152" height="224" rx="16" fill="url(#glass)" stroke="rgba(255,255,255,.75)" stroke-width="2"/>
-        <rect x="74" y="112" width="152" height="224" rx="16" fill="none" stroke="rgba(20,18,16,.18)" stroke-width="1"/>
-        <!-- label -->
-        <g id="label" opacity="0">
-          <rect x="96" y="196" width="108" height="96" fill="#F6F0E6" stroke="rgba(20,18,16,.25)"/>
-          <text x="150" y="228" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="12.5" letter-spacing="1.5" fill="#141210">GOLDEN</text>
-          <text x="150" y="246" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="12.5" letter-spacing="1.5" fill="#141210">SUNROOM</text>
-          <line x1="118" y1="258" x2="182" y2="258" stroke="#C8102E" stroke-width="2"/>
-          <text x="150" y="276" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" letter-spacing="2.5" fill="#141210">POURED BY HAND</text>
-        </g>
-        <!-- house seal -->
-        <g id="seal" opacity="0">
-          <circle cx="196" cy="146" r="19" fill="#C8102E"/>
-          <circle cx="196" cy="146" r="14.5" fill="none" stroke="#F6F0E6" stroke-width="1" stroke-dasharray="2.5 2.5"/>
-          <text x="196" y="151" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="12" fill="#F6F0E6">GS</text>
-        </g>
-      </svg>
+      <div id="photo-stack">
+        <img class="ph" id="ph-1" src="images/stage-1.jpg" alt="An empty elegant glass candle vessel">
+        <img class="ph" id="ph-2" src="images/stage-2.jpg" alt="A wooden wick placed in the vessel">
+        <img class="ph" id="ph-3" src="images/stage-3.jpg" alt="Wax being poured into the vessel">
+        <img class="ph" id="ph-4" src="images/stage-4.jpg" alt="The filled candle surrounded by its fragrance ingredients">
+        <img class="ph" id="ph-5" src="images/stage-5.jpg" alt="The cured candle with a smooth wax surface">
+        <img class="ph" id="ph-6" src="images/stage-6.jpg" alt="The finished candle with the Golden Sunroom label and red GS seal">
+        <img class="ph" id="ph-7" src="images/stage-7.jpg" alt="The Golden Sunroom candle lit at night in a burgundy room">
+      </div>
     </div>
 
     <div class="floater" id="fl-1" style="top:24%;left:8%"><i></i>Bergamot</div>
@@ -324,17 +289,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- candle mini-svg for cards ---------- */
 function candleSVG(wax){
-  return `<svg viewBox="0 0 300 400" fill="none">
-    <rect x="78" y="150" width="144" height="180" fill="${wax}"/>
-    <rect x="144" y="128" width="12" height="34" rx="5" fill="#8A5A33"/>
-    <rect x="74" y="112" width="152" height="224" rx="16" fill="rgba(255,255,255,.28)" stroke="rgba(20,18,16,.3)" stroke-width="2"/>
-    <rect x="96" y="196" width="108" height="96" fill="#F6F0E6" stroke="rgba(20,18,16,.25)"/>
-    <text x="150" y="232" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="13" letter-spacing="1.5" fill="#141210">GOLDEN</text>
-    <text x="150" y="250" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="13" letter-spacing="1.5" fill="#141210">SUNROOM</text>
-    <line x1="118" y1="262" x2="182" y2="262" stroke="#C8102E" stroke-width="2"/>
-    <circle cx="196" cy="146" r="17" fill="#C8102E"/>
-    <text x="196" y="151" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="11" fill="#F6F0E6">GS</text>
-  </svg>`;
+  return `<img src="images/stage-6.jpg" alt="Golden Sunroom candle" style="width:100%;height:100%;object-fit:cover;object-position:center 58%;display:block">`;
 }
 
 /* ---------- products ---------- */
@@ -391,57 +346,54 @@ document.getElementById('bag-btn').addEventListener('click',()=>{
 const dots=document.querySelectorAll('#act-index b');
 function setAct(n){dots.forEach((d,i)=>d.classList.toggle('on',i===n));}
 gsap.set('#copy-1',{opacity:1});
-gsap.set('#wick',{y:-70,opacity:0});
-gsap.set('#flame',{opacity:0,scale:.4,transformOrigin:'50% 90%'});
 
 const tl=gsap.timeline({
   scrollTrigger:{trigger:'#stage-wrap',start:'top top',end:'+=5200',scrub:1,pin:'#stage',anticipatePin:1,
     onUpdate:self=>setAct(Math.min(6,Math.floor(self.progress*7)))}
 });
-/* Act 1 -> 2 : wick drops in, burgundy falls */
+/* Act 1 -> 2 : the wick is placed, burgundy falls */
 tl.to('#copy-1',{opacity:0,y:-40,duration:1},1)
   .to('#bg-burgundy',{opacity:1,duration:1.2},1)
-  .to('#wick',{y:0,opacity:1,duration:1,ease:'power2.out'},1.3)
+  .to('#ph-2',{opacity:1,duration:1.2,ease:'power1.inOut'},1.3)
   .to('#copy-2',{opacity:1,duration:.8},1.6)
-  /* Act 2 -> 3 : back to cream, wax pours */
+  /* Act 2 -> 3 : back to cream, the pour */
   .to('#copy-2',{opacity:0,y:-40,duration:1},3)
   .to('#bg-burgundy',{opacity:0,duration:1.2},3)
   .to('#copy-3',{opacity:1,duration:.8},3.4)
-  .to('#wax',{attr:{y:158,height:172},duration:2.2,ease:'power1.inOut'},3.4)
-  .to('#wax-top',{attr:{cy:158},duration:2.2,ease:'power1.inOut'},3.4)
-  /* Act 3 -> 4 : black, floaters swirl and settle */
-  .to('#copy-3',{opacity:0,y:-40,duration:1},6)
-  .to('#bg-black',{opacity:1,duration:1.2},6)
-  .to('#copy-4',{opacity:1,duration:.8},6.4)
-  .to('.floater',{opacity:1,duration:.6,stagger:.15},6.5)
-  .to('#fl-1',{x:60,y:40,duration:1.6},6.6).to('#fl-2',{x:-70,y:60,duration:1.6},6.6)
-  .to('#fl-3',{x:80,y:-30,duration:1.6},6.6).to('#fl-4',{x:-60,y:-50,duration:1.6},6.6)
-  .to('#fl-5',{x:50,y:-60,duration:1.6},6.6).to('#fl-6',{x:-50,y:-70,duration:1.6},6.6)
+  .to('#ph-3',{opacity:1,duration:1.4,ease:'power1.inOut'},3.4)
+  /* Act 3 -> 4 : black, the scent ingredients arrive */
+  .to('#copy-3',{opacity:0,y:-40,duration:1},5.6)
+  .to('#bg-black',{opacity:1,duration:1.2},5.6)
+  .to('#ph-4',{opacity:1,duration:1.3,ease:'power1.inOut'},5.8)
+  .to('#copy-4',{opacity:1,duration:.8},6.2)
+  .to('.floater',{opacity:1,duration:.6,stagger:.15},6.3)
+  .to('#fl-1',{x:60,y:40,duration:1.6},6.4).to('#fl-2',{x:-70,y:60,duration:1.6},6.4)
+  .to('#fl-3',{x:80,y:-30,duration:1.6},6.4).to('#fl-4',{x:-60,y:-50,duration:1.6},6.4)
+  .to('#fl-5',{x:50,y:-60,duration:1.6},6.4).to('#fl-6',{x:-50,y:-70,duration:1.6},6.4)
   .to('.floater',{opacity:0,scale:.6,duration:.7,stagger:.08},8.4)
-  /* Act 4 -> 5 : cure on cream */
+  /* Act 4 -> 5 : the cure, clean and smooth on cream */
   .to('#copy-4',{opacity:0,y:-40,duration:1},9.4)
   .to('#bg-black',{opacity:0,duration:1.2},9.4)
-  .to('#copy-5',{opacity:1,duration:.8},9.8)
-  .to('#candle-svg',{scale:1.04,duration:1.6,yoyo:true,repeat:1,ease:'sine.inOut'},9.8)
-  /* Act 5 -> 6 : burgundy, label + seal */
-  .to('#copy-5',{opacity:0,y:-40,duration:1},12)
-  .to('#bg-burgundy',{opacity:1,duration:1.2},12)
-  .to('#copy-6',{opacity:1,duration:.8},12.4)
-  .fromTo('#label',{opacity:0,y:16},{opacity:1,y:0,duration:1},12.6)
-  .fromTo('#seal',{opacity:0,scale:2.1,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.55,ease:'power3.in'},13.4)
-  /* Act 6 -> 7 : the room darkens, flame lights */
-  .to('#copy-6',{opacity:0,y:-40,duration:1},14.6)
-  .to('#bg-burgundy',{opacity:0,duration:.8},14.6)
-  .to('#bg-room',{opacity:1,duration:1.4},14.6)
-  .to('#copy-7',{opacity:1,duration:.9},15.2)
-  .to('#flame',{opacity:1,scale:1,duration:.9,ease:'power2.out'},15.3)
-  .to('#glow',{opacity:1,duration:1.4},15.3)
-  .to('#scroll-hint',{opacity:0,duration:.5},15.2)
-  .to('#climax-cta',{opacity:1,duration:.8,onStart:()=>document.querySelector('#climax-cta').style.pointerEvents='auto'},15.8)
+  .to('#ph-5',{opacity:1,duration:1.3,ease:'power1.inOut'},9.6)
+  .to('#copy-5',{opacity:1,duration:.8},9.9)
+  /* Act 5 -> 6 : burgundy, the label and the house seal */
+  .to('#copy-5',{opacity:0,y:-40,duration:1},11.6)
+  .to('#bg-burgundy',{opacity:1,duration:1.2},11.6)
+  .to('#ph-6',{opacity:1,duration:1.3,ease:'power1.inOut'},11.8)
+  .to('#copy-6',{opacity:1,duration:.8},12.2)
+  /* Act 6 -> 7 : the room darkens, the candle is lit */
+  .to('#copy-6',{opacity:0,y:-40,duration:1},13.8)
+  .to('#bg-burgundy',{opacity:0,duration:.8},13.8)
+  .to('#bg-room',{opacity:1,duration:1.4},13.8)
+  .to('#ph-7',{opacity:1,duration:1.6,ease:'power1.inOut'},14)
+  .to('#copy-7',{opacity:1,duration:.9},14.6)
+  .to('#glow',{opacity:.85,duration:1.4},14.4)
+  .to('#scroll-hint',{opacity:0,duration:.5},14.4)
+  .to('#climax-cta',{opacity:1,duration:.8,onStart:()=>document.querySelector('#climax-cta').style.pointerEvents='auto'},15.2)
   .to({},{duration:1.2});
 
-/* flame flicker */
-gsap.to('#flame-core',{scaleY:1.14,scaleX:.94,transformOrigin:'50% 100%',duration:.32,yoyo:true,repeat:-1,ease:'sine.inOut'});
+/* a slow, calm push-in across the whole film */
+gsap.to('#photo-stack',{scale:1.045,ease:'none',scrollTrigger:{trigger:'#stage-wrap',start:'top top',end:'+=5200',scrub:1}});
 gsap.to('#glow',{scale:1.07,duration:1.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
 </script>
 </body>
