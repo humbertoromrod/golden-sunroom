@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Sunroom — Poured by Hand</title>
+<meta name="description" content="Golden Sunroom. Small-batch candles, poured by hand. Watch one being made.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F0E6;
+  --cream2:#EFE6D6;
+  --ink:#141210;
+  --burgundy:#43090F;
+  --burgundy2:#5A0E16;
+  --black:#0D0B0B;
+  --red:#C8102E;
+  --gold:#C9A24B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Jost',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;mix-blend-mode:difference;color:#fff}
+nav .wordmark{font-family:'Playfair Display',serif;font-weight:900;letter-spacing:.14em;font-size:15px;text-transform:uppercase}
+nav .links{display:flex;gap:26px;font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+nav .links a{color:#fff;text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1}
+nav .bag{font-size:11px;letter-spacing:.28em;text-transform:uppercase;border:1px solid #fff;border-radius:999px;padding:8px 16px;background:transparent;color:#fff;cursor:pointer;font-family:'Jost',sans-serif}
+@media(max-width:640px){nav .links{display:none}}
+
+/* ---------- PINNED STAGE ---------- */
+#stage-wrap{position:relative}
+#stage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.act-bg{position:absolute;inset:0;opacity:0}
+.act-bg.b-cream{background:var(--cream);opacity:1}
+.act-bg.b-burgundy{background:radial-gradient(120% 100% at 50% 0%,var(--burgundy2) 0%,var(--burgundy) 55%,#2A0509 100%)}
+.act-bg.b-black{background:radial-gradient(120% 100% at 50% 0%,#1B1717 0%,var(--black) 60%)}
+.act-bg.b-room{background:radial-gradient(90% 70% at 50% 58%,#3A0A10 0%,#20050A 55%,#120304 100%);background-color:#160408}
+
+.act-copy{position:absolute;left:22px;right:22px;top:12%;z-index:5;opacity:0;pointer-events:none}
+.act-copy .eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.act-copy .eyebrow::after{content:"";height:1px;width:56px;background:currentColor;opacity:.5}
+.act-copy h2{font-family:'Playfair Display',serif;font-weight:900;text-transform:uppercase;line-height:.94;font-size:clamp(44px,11.5vw,118px);letter-spacing:.005em}
+.act-copy h2 .outline{display:block;color:transparent;-webkit-text-stroke:2px currentColor}
+.act-copy p{margin-top:16px;max-width:340px;font-size:15px;font-weight:300;line-height:1.55;letter-spacing:.02em}
+.act-copy.light{color:var(--cream)}
+.act-copy.dark{color:var(--ink)}
+.act-copy .red{color:var(--red)}
+@media(min-width:900px){.act-copy{left:6vw;top:16%}.act-copy p{font-size:17px}}
+
+/* candle stage center */
+#candle-zone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3}
+#candle-svg{width:min(62vw,340px);height:auto;overflow:visible}
+@media(min-width:900px){#candle-svg{width:380px}}
+#glow{position:absolute;width:78vmin;height:78vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,166,66,.34) 0%,rgba(200,16,46,.14) 42%,transparent 68%);opacity:0;z-index:2;filter:blur(6px)}
+
+/* floating scent elements */
+.floater{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1px solid rgba(246,240,230,.4);color:var(--cream);background:rgba(20,10,10,.25);backdrop-filter:blur(3px);opacity:0;white-space:nowrap}
+.floater i{width:7px;height:7px;border-radius:50%;background:var(--red);display:block}
+.floater.darkchip{border-color:rgba(20,18,16,.35);color:var(--ink);background:rgba(246,240,230,.35)}
+@media(max-width:640px){.floater{font-size:9px;padding:7px 11px}}
+
+/* scroll hint + progress */
+#scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:6;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--cream);mix-blend-mode:difference;display:flex;flex-direction:column;align-items:center;gap:10px}
+#scroll-hint span{display:block;width:1px;height:44px;background:#fff;transform-origin:top;animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+#act-index{position:absolute;right:20px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:12px}
+#act-index b{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.28;mix-blend-mode:difference;transition:all .4s}
+#act-index b.on{opacity:1;transform:scale(1.5);background:var(--red);mix-blend-mode:normal}
+#climax-cta{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);z-index:7;opacity:0;pointer-events:none;text-align:center}
+#climax-cta a{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-size:12px;letter-spacing:.3em;text-transform:uppercase;padding:17px 34px;border-radius:999px;font-weight:500}
+#climax-cta small{display:block;margin-top:14px;color:var(--cream);opacity:.75;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+
+/* ---------- PROOF STRIP ---------- */
+#proof{background:var(--black);color:var(--cream);display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background-color:#2A2523}
+#proof div{background:var(--black);padding:34px 26px}
+#proof b{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;display:block;margin-bottom:6px}
+#proof span{font-size:11px;letter-spacing:.26em;text-transform:uppercase;opacity:.65}
+@media(min-width:900px){#proof{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- CATALOG RAIL ---------- */
+#collection{background:var(--cream);padding:110px 0 90px;overflow:hidden}
+#collection .head{padding:0 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+#collection h3{font-family:'Playfair Display',serif;font-weight:900;text-transform:uppercase;font-size:clamp(38px,8vw,84px);line-height:.95}
+#collection h3 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+#collection .head p{max-width:280px;font-weight:300;font-size:15px;line-height:1.55}
+@media(max-width:760px){#collection .head{flex-direction:column;align-items:flex-start}}
+#rail{display:flex;gap:18px;overflow-x:auto;padding:44px 22px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#rail::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;flex:0 0 min(74vw,300px);background:var(--cream2);border:1px solid rgba(20,18,16,.1);padding:26px 22px 24px;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-6px)}
+.card .swatch{height:170px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.card .swatch svg{width:110px}
+.card h4{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:4px}
+.card .notes{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+.card .row{display:flex;justify-content:space-between;align-items:center}
+.card .price{font-size:19px;font-weight:500}
+.card .view{font-size:10px;letter-spacing:.26em;text-transform:uppercase;border-bottom:1px solid var(--red);color:var(--red);padding-bottom:3px}
+#rail-hint{padding:6px 22px 0;font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.5}
+
+/* ---------- GIFTING / STORY ---------- */
+#gifting{background:radial-gradient(120% 100% at 50% 0%,var(--burgundy2),var(--burgundy) 60%,#2A0509);color:var(--cream);padding:110px 22px;position:relative;overflow:hidden}
+#gifting .shape{position:absolute;right:-70px;bottom:-90px;width:340px;height:340px;background:var(--red);border-radius:63% 37% 55% 45%/50% 60% 40% 50%;opacity:.9}
+#gifting h3{font-family:'Playfair Display',serif;font-weight:900;text-transform:uppercase;font-size:clamp(36px,7.5vw,76px);line-height:.97;max-width:640px;position:relative;z-index:2}
+#gifting h3 .outline{color:transparent;-webkit-text-stroke:2px var(--cream)}
+#gifting p{margin-top:22px;max-width:430px;font-weight:300;line-height:1.6;position:relative;z-index:2}
+#faq{background:var(--cream);padding:100px 22px}
+#faq h3{font-family:'Playfair Display',serif;font-weight:900;text-transform:uppercase;font-size:clamp(32px,6vw,58px);margin-bottom:36px}
+#faq details{border-top:1px solid rgba(20,18,16,.18);padding:20px 0}
+#faq details:last-of-type{border-bottom:1px solid rgba(20,18,16,.18)}
+#faq summary{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;cursor:pointer;list-style:none}
+#faq p{margin-top:10px;font-weight:300;line-height:1.6;max-width:560px}
+footer{background:var(--black);color:var(--cream);padding:70px 22px 40px;text-align:center}
+footer .big{font-family:'Playfair Display',serif;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(26px,6vw,52px)}
+footer .redline{width:64px;height:3px;background:var(--red);margin:22px auto}
+footer p{font-size:11px;letter-spacing:.26em;text-transform:uppercase;opacity:.55;line-height:2}
+
+/* ---------- PRODUCT SHEET ---------- */
+#sheet-veil{position:fixed;inset:0;background:rgba(13,8,8,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .4s}
+#sheet{position:fixed;top:0;right:0;bottom:0;width:min(430px,92vw);background:var(--cream);z-index:90;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);padding:30px 28px;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.3)}
+body.sheet-open #sheet{transform:translateX(0)}
+body.sheet-open #sheet-veil{opacity:1;pointer-events:auto}
+#sheet .close{position:absolute;top:18px;right:20px;background:none;border:none;font-size:26px;cursor:pointer;line-height:1}
+#sheet .swatch{height:220px;display:flex;align-items:center;justify-content:center;background:var(--cream2);margin-bottom:24px}
+#sheet .swatch svg{width:140px}
+#sheet h4{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;margin-bottom:6px}
+#sheet .notes{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-bottom:16px}
+#sheet .desc{font-weight:300;line-height:1.6;margin-bottom:22px}
+#sheet .sizes{display:flex;gap:10px;margin-bottom:24px}
+#sheet .sizes button{flex:1;padding:13px 0;border:1px solid rgba(20,18,16,.35);background:transparent;border-radius:999px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.14em;cursor:pointer;text-transform:uppercase}
+#sheet .sizes button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+#sheet .add{width:100%;background:var(--red);color:#fff;border:none;padding:18px 0;border-radius:999px;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;font-weight:500}
+#sheet .fineprint{margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.5;text-align:center}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--ink);color:var(--cream);padding:15px 26px;border-radius:999px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;z-index:120;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wordmark">Golden Sunroom</div>
+  <div class="links">
+    <a href="#stage-wrap">The Making</a>
+    <a href="#collection">Collection</a>
+    <a href="#gifting">Gifting</a>
+    <a href="#faq">Care</a>
+  </div>
+  <button class="bag" id="bag-btn">Bag · <span id="bag-count">0</span></button>
+</nav>
+
+<!-- ============ THE MAKING: pinned scroll sequence ============ -->
+<div id="stage-wrap">
+  <section id="stage">
+    <div class="act-bg b-cream" id="bg-cream"></div>
+    <div class="act-bg b-burgundy" id="bg-burgundy"></div>
+    <div class="act-bg b-black" id="bg-black"></div>
+    <div class="act-bg b-room" id="bg-room"></div>
+    <div id="glow"></div>
+
+    <div class="act-copy dark" id="copy-1">
+      <div class="eyebrow">Golden Sunroom · Small Batch</div>
+      <h2>Poured<span class="outline">By Hand.</span></h2>
+      <p>One vessel. One pair of hands. Scroll, and watch this candle come into the world.</p>
+    </div>
+    <div class="act-copy light" id="copy-2">
+      <div class="eyebrow">Step One</div>
+      <h2>The Wick<span class="outline">Is Wood.</span></h2>
+      <p>Real wood, set by hand. It crackles softly as it burns, like a small fire in the room.</p>
+    </div>
+    <div class="act-copy dark" id="copy-3">
+      <div class="eyebrow">Step Two</div>
+      <h2>Wax, Poured<span class="outline">Slow.</span></h2>
+      <p>Creamy wax, poured at the exact temperature. Too hot and it sinks. Too cold and it cracks. We pour slow.</p>
+    </div>
+    <div class="act-copy light" id="copy-4">
+      <div class="eyebrow">Step Three</div>
+      <h2>Scent, In<span class="outline">Three Notes.</span></h2>
+      <p>What you smell first. What stays in the room. What lingers after. Three notes, balanced by hand.</p>
+    </div>
+    <div class="act-copy dark" id="copy-5">
+      <div class="eyebrow">Step Four</div>
+      <h2>Time Does<span class="outline">The Rest.</span></h2>
+      <p>Every candle rests a full forty-eight hours before it is touched again. Patience is an ingredient.</p>
+    </div>
+    <div class="act-copy light" id="copy-6">
+      <div class="eyebrow">Step Five</div>
+      <h2>Sealed With<span class="outline">The House Mark.</span></h2>
+      <p>The label goes on straight. The seal is pressed in the house red. If it is not perfect, it does not leave.</p>
+    </div>
+    <div class="act-copy light" id="copy-7">
+      <div class="eyebrow">The Finish</div>
+      <h2>Ready<span class="outline">To Burn.</span></h2>
+      <p>This is the candle at the end of the scroll. Yours begins the same way.</p>
+    </div>
+
+    <div id="candle-zone">
+      <svg id="candle-svg" viewBox="0 0 300 400" fill="none" aria-label="A Golden Sunroom candle being made">
+        <defs>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+            <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".12"/>
+            <stop offset="1" stop-color="#FFFFFF" stop-opacity=".4"/>
+          </linearGradient>
+          <linearGradient id="waxg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FBF6EA"/>
+            <stop offset="1" stop-color="#EFE3CB"/>
+          </linearGradient>
+          <clipPath id="vessel-clip"><rect x="78" y="118" width="144" height="212" rx="14"/></clipPath>
+        </defs>
+        <!-- table shadow -->
+        <ellipse cx="150" cy="342" rx="98" ry="12" fill="#000" opacity=".16"/>
+        <!-- wax (clipped to vessel, height driven by scroll) -->
+        <g clip-path="url(#vessel-clip)">
+          <rect id="wax" x="78" y="330" width="144" height="0" fill="url(#waxg)"/>
+          <ellipse id="wax-top" cx="150" cy="330" rx="72" ry="9" fill="#FFFDF6"/>
+        </g>
+        <!-- wooden wick -->
+        <rect id="wick" x="144" y="96" width="12" height="52" rx="5" fill="#8A5A33"/>
+        <!-- flame -->
+        <g id="flame" opacity="0">
+          <ellipse cx="150" cy="72" rx="17" ry="30" fill="#FF9E3D" opacity=".45"/>
+          <ellipse id="flame-core" cx="150" cy="78" rx="9" ry="19" fill="#FFC46B"/>
+          <ellipse cx="150" cy="86" rx="4" ry="9" fill="#FFF3D6"/>
+        </g>
+        <!-- vessel -->
+        <rect x="74" y="112" width="152" height="224" rx="16" fill="url(#glass)" stroke="rgba(255,255,255,.75)" stroke-width="2"/>
+        <rect x="74" y="112" width="152" height="224" rx="16" fill="none" stroke="rgba(20,18,16,.18)" stroke-width="1"/>
+        <!-- label -->
+        <g id="label" opacity="0">
+          <rect x="96" y="196" width="108" height="96" fill="#F6F0E6" stroke="rgba(20,18,16,.25)"/>
+          <text x="150" y="228" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="12.5" letter-spacing="1.5" fill="#141210">GOLDEN</text>
+          <text x="150" y="246" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="12.5" letter-spacing="1.5" fill="#141210">SUNROOM</text>
+          <line x1="118" y1="258" x2="182" y2="258" stroke="#C8102E" stroke-width="2"/>
+          <text x="150" y="276" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" letter-spacing="2.5" fill="#141210">POURED BY HAND</text>
+        </g>
+        <!-- house seal -->
+        <g id="seal" opacity="0">
+          <circle cx="196" cy="146" r="19" fill="#C8102E"/>
+          <circle cx="196" cy="146" r="14.5" fill="none" stroke="#F6F0E6" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+          <text x="196" y="151" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="12" fill="#F6F0E6">GS</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="floater" id="fl-1" style="top:24%;left:8%"><i></i>Bergamot</div>
+    <div class="floater" id="fl-2" style="top:18%;right:9%"><i></i>Fig Leaf</div>
+    <div class="floater" id="fl-3" style="top:44%;left:5%"><i></i>Jasmine</div>
+    <div class="floater" id="fl-4" style="top:52%;right:6%"><i></i>Vanilla</div>
+    <div class="floater" id="fl-5" style="bottom:20%;left:12%"><i></i>Cedar</div>
+    <div class="floater" id="fl-6" style="bottom:16%;right:13%"><i></i>Amber</div>
+
+    <div id="act-index"><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    <div id="scroll-hint">Scroll<span></span></div>
+    <div id="climax-cta">
+      <a href="#collection">View the Collection</a>
+      <small>Poured this week · Ships in 3–5 days</small>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PROOF ============ -->
+<section id="proof">
+  <div><b>48 hrs</b><span>Cured before shipping</span></div>
+  <div><b>Wood</b><span>Crackling wooden wick</span></div>
+  <div><b>55+ hrs</b><span>Burn time, 12 oz</span></div>
+  <div><b>By hand</b><span>Poured, labeled, sealed</span></div>
+</section>
+
+<!-- ============ COLLECTION RAIL ============ -->
+<section id="collection">
+  <div class="head">
+    <h3>The<span class="outline">Collection</span></h3>
+    <p>Four candles. No filler, no seasonal noise. Each one poured the way you just watched.</p>
+  </div>
+  <div id="rail"></div>
+  <div id="rail-hint">Swipe →</div>
+</section>
+
+<!-- ============ GIFTING ============ -->
+<section id="gifting">
+  <h3>Given, Not<span class="outline">Just Sent.</span></h3>
+  <p>Every Golden Sunroom candle leaves in its box, sealed with the house mark, with a handwritten note card inside. It arrives looking like someone meant it. Because someone did.</p>
+  <div class="shape"></div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <h3>Good Questions</h3>
+  <details><summary>How long does it burn?</summary><p>The 12 oz candle burns 55 hours or more with a trimmed wick. The 8 oz burns about 38 hours.</p></details>
+  <details><summary>Why a wooden wick?</summary><p>It crackles, softly, the way a small fire does. It also burns cleaner and slower than cotton.</p></details>
+  <details><summary>When will my order ship?</summary><p>Candles are poured in small batches and cured 48 hours before they travel. Most orders ship in 3 to 5 business days.</p></details>
+  <details><summary>What if it arrives damaged?</summary><p>Send us a photo within 14 days and a replacement goes out. No return shipping, no forms.</p></details>
+</section>
+
+<footer>
+  <div class="big">Golden Sunroom</div>
+  <div class="redline"></div>
+  <p>Poured by hand · Sealed in the house red<br>© Golden Sunroom — Prototype</p>
+</footer>
+
+<!-- ============ PRODUCT SHEET ============ -->
+<div id="sheet-veil"></div>
+<aside id="sheet" aria-hidden="true">
+  <button class="close" id="sheet-close" aria-label="Close">×</button>
+  <div class="swatch" id="sheet-swatch"></div>
+  <h4 id="sheet-name"></h4>
+  <div class="notes" id="sheet-notes"></div>
+  <p class="desc" id="sheet-desc"></p>
+  <div class="sizes" id="sheet-sizes"></div>
+  <button class="add" id="sheet-add">Add to Bag</button>
+  <div class="fineprint">Prototype — checkout not connected yet</div>
+</aside>
+<div id="toast">Added to your bag</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- candle mini-svg for cards ---------- */
+function candleSVG(wax){
+  return `<svg viewBox="0 0 300 400" fill="none">
+    <rect x="78" y="150" width="144" height="180" fill="${wax}"/>
+    <rect x="144" y="128" width="12" height="34" rx="5" fill="#8A5A33"/>
+    <rect x="74" y="112" width="152" height="224" rx="16" fill="rgba(255,255,255,.28)" stroke="rgba(20,18,16,.3)" stroke-width="2"/>
+    <rect x="96" y="196" width="108" height="96" fill="#F6F0E6" stroke="rgba(20,18,16,.25)"/>
+    <text x="150" y="232" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="13" letter-spacing="1.5" fill="#141210">GOLDEN</text>
+    <text x="150" y="250" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="13" letter-spacing="1.5" fill="#141210">SUNROOM</text>
+    <line x1="118" y1="262" x2="182" y2="262" stroke="#C8102E" stroke-width="2"/>
+    <circle cx="196" cy="146" r="17" fill="#C8102E"/>
+    <text x="196" y="151" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="11" fill="#F6F0E6">GS</text>
+  </svg>`;
+}
+
+/* ---------- products ---------- */
+const PRODUCTS=[
+  {id:'sunroom-no1',name:'Sunroom No. 1',notes:'Bergamot · Fig Leaf · Cedar',desc:'The first candle of the house. Bright at the top, green in the middle, warm wood underneath. The one that started it all.',wax:'#EFE3CB',sizes:[{label:'8 oz',price:48},{label:'12 oz',price:66}]},
+  {id:'velvet-hour',name:'Velvet Hour',notes:'Jasmine · Vanilla · Amber',desc:'For the hour when the light goes low. Soft white flowers over warm vanilla, finished with amber that stays in the room.',wax:'#E9D9C4',sizes:[{label:'8 oz',price:52},{label:'12 oz',price:72}]},
+  {id:'the-red-room',name:'The Red Room',notes:'Cherry · Rose · Sandalwood',desc:'The boldest candle we pour. Dark cherry and rose over sandalwood, sealed with the house mark in red. A gift that gets remembered.',wax:'#E3C9BC',sizes:[{label:'8 oz',price:58},{label:'12 oz',price:84}]},
+  {id:'porch-light',name:'Porch Light',notes:'Citrus · Neroli · White Tea',desc:'Clean and welcoming, like a light left on for someone you love. Citrus and neroli over a quiet base of white tea.',wax:'#F1EAD8',sizes:[{label:'8 oz',price:48},{label:'12 oz',price:66}]}
+];
+const rail=document.getElementById('rail');
+PRODUCTS.forEach((p,i)=>{
+  const el=document.createElement('article');
+  el.className='card';
+  el.innerHTML=`<div class="swatch">${candleSVG(p.wax)}</div><h4>${p.name}</h4><div class="notes">${p.notes}</div><div class="row"><span class="price">$${p.sizes[0].price} – $${p.sizes[1].price}</span><span class="view">View</span></div>`;
+  el.addEventListener('click',()=>openSheet(i));
+  rail.appendChild(el);
+});
+
+/* ---------- sheet ---------- */
+let current=null,sizeIdx=0,bag=0;
+const sheetAdd=document.getElementById('sheet-add');
+function openSheet(i){
+  current=PRODUCTS[i];sizeIdx=0;
+  document.getElementById('sheet-swatch').innerHTML=candleSVG(current.wax);
+  document.getElementById('sheet-name').textContent=current.name;
+  document.getElementById('sheet-notes').textContent=current.notes;
+  document.getElementById('sheet-desc').textContent=current.desc;
+  const sz=document.getElementById('sheet-sizes');sz.innerHTML='';
+  current.sizes.forEach((s,j)=>{
+    const b=document.createElement('button');
+    b.textContent=`${s.label} · $${s.price}`;
+    if(j===0)b.classList.add('on');
+    b.addEventListener('click',()=>{sizeIdx=j;sz.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');syncAdd();});
+    sz.appendChild(b);
+  });
+  syncAdd();
+  document.body.classList.add('sheet-open');
+}
+function syncAdd(){sheetAdd.textContent=`Add to Bag — $${current.sizes[sizeIdx].price}`;}
+function closeSheet(){document.body.classList.remove('sheet-open');}
+document.getElementById('sheet-close').addEventListener('click',closeSheet);
+document.getElementById('sheet-veil').addEventListener('click',closeSheet);
+sheetAdd.addEventListener('click',()=>{
+  bag++;document.getElementById('bag-count').textContent=bag;closeSheet();
+  const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);
+});
+document.getElementById('bag-btn').addEventListener('click',()=>{
+  const t=document.getElementById('toast');
+  t.textContent=bag?`${bag} candle${bag>1?'s':''} in your bag — checkout opens at launch`:'Your bag is empty — for now';
+  t.classList.add('show');setTimeout(()=>{t.classList.remove('show');t.textContent='Added to your bag';},2400);
+});
+
+/* ---------- the scroll film ---------- */
+const dots=document.querySelectorAll('#act-index b');
+function setAct(n){dots.forEach((d,i)=>d.classList.toggle('on',i===n));}
+gsap.set('#copy-1',{opacity:1});
+gsap.set('#wick',{y:-70,opacity:0});
+gsap.set('#flame',{opacity:0,scale:.4,transformOrigin:'50% 90%'});
+
+const tl=gsap.timeline({
+  scrollTrigger:{trigger:'#stage-wrap',start:'top top',end:'+=5200',scrub:1,pin:'#stage',anticipatePin:1,
+    onUpdate:self=>setAct(Math.min(6,Math.floor(self.progress*7)))}
+});
+/* Act 1 -> 2 : wick drops in, burgundy falls */
+tl.to('#copy-1',{opacity:0,y:-40,duration:1},1)
+  .to('#bg-burgundy',{opacity:1,duration:1.2},1)
+  .to('#wick',{y:0,opacity:1,duration:1,ease:'power2.out'},1.3)
+  .to('#copy-2',{opacity:1,duration:.8},1.6)
+  /* Act 2 -> 3 : back to cream, wax pours */
+  .to('#copy-2',{opacity:0,y:-40,duration:1},3)
+  .to('#bg-burgundy',{opacity:0,duration:1.2},3)
+  .to('#copy-3',{opacity:1,duration:.8},3.4)
+  .to('#wax',{attr:{y:158,height:172},duration:2.2,ease:'power1.inOut'},3.4)
+  .to('#wax-top',{attr:{cy:158},duration:2.2,ease:'power1.inOut'},3.4)
+  /* Act 3 -> 4 : black, floaters swirl and settle */
+  .to('#copy-3',{opacity:0,y:-40,duration:1},6)
+  .to('#bg-black',{opacity:1,duration:1.2},6)
+  .to('#copy-4',{opacity:1,duration:.8},6.4)
+  .to('.floater',{opacity:1,duration:.6,stagger:.15},6.5)
+  .to('#fl-1',{x:60,y:40,duration:1.6},6.6).to('#fl-2',{x:-70,y:60,duration:1.6},6.6)
+  .to('#fl-3',{x:80,y:-30,duration:1.6},6.6).to('#fl-4',{x:-60,y:-50,duration:1.6},6.6)
+  .to('#fl-5',{x:50,y:-60,duration:1.6},6.6).to('#fl-6',{x:-50,y:-70,duration:1.6},6.6)
+  .to('.floater',{opacity:0,scale:.6,duration:.7,stagger:.08},8.4)
+  /* Act 4 -> 5 : cure on cream */
+  .to('#copy-4',{opacity:0,y:-40,duration:1},9.4)
+  .to('#bg-black',{opacity:0,duration:1.2},9.4)
+  .to('#copy-5',{opacity:1,duration:.8},9.8)
+  .to('#candle-svg',{scale:1.04,duration:1.6,yoyo:true,repeat:1,ease:'sine.inOut'},9.8)
+  /* Act 5 -> 6 : burgundy, label + seal */
+  .to('#copy-5',{opacity:0,y:-40,duration:1},12)
+  .to('#bg-burgundy',{opacity:1,duration:1.2},12)
+  .to('#copy-6',{opacity:1,duration:.8},12.4)
+  .fromTo('#label',{opacity:0,y:16},{opacity:1,y:0,duration:1},12.6)
+  .fromTo('#seal',{opacity:0,scale:2.1,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.55,ease:'power3.in'},13.4)
+  /* Act 6 -> 7 : the room darkens, flame lights */
+  .to('#copy-6',{opacity:0,y:-40,duration:1},14.6)
+  .to('#bg-burgundy',{opacity:0,duration:.8},14.6)
+  .to('#bg-room',{opacity:1,duration:1.4},14.6)
+  .to('#copy-7',{opacity:1,duration:.9},15.2)
+  .to('#flame',{opacity:1,scale:1,duration:.9,ease:'power2.out'},15.3)
+  .to('#glow',{opacity:1,duration:1.4},15.3)
+  .to('#scroll-hint',{opacity:0,duration:.5},15.2)
+  .to('#climax-cta',{opacity:1,duration:.8,onStart:()=>document.querySelector('#climax-cta').style.pointerEvents='auto'},15.8)
+  .to({},{duration:1.2});
+
+/* flame flicker */
+gsap.to('#flame-core',{scaleY:1.14,scaleX:.94,transformOrigin:'50% 100%',duration:.32,yoyo:true,repeat:-1,ease:'sine.inOut'});
+gsap.to('#glow',{scale:1.07,duration:1.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+</script>
+</body>
+</html>
