@@ -24,6 +24,6 @@ Design language, from Humberto's reference reels:
 
 ## Status
 
-Prototype v2 of the custom build — the scroll film now uses a photorealistic photo sequence of the actual candle being made (empty vessel, wick, pour, ingredients, cure, label + red GS seal, lit finale), generated as one chained photo series so it is the same candle throughout. Product data (names, prices, photos) is placeholder,
+Prototype v3: the scroll IS the approved red film — 112 frames extracted from it, scrubbed by scroll on a full-bleed canvas (the final glitchy frames of the source video are excluded; the film holds on the last clean lit frame). Natasha logo band included. The film itself is in video/.
 pending Natasha's real catalog. Checkout is not connected yet — the commerce layer
 (Shopify / Stripe) plugs in underneath when decided.
